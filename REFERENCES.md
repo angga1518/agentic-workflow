@@ -56,7 +56,7 @@ Upstream projects:
 | Resume note template | `templates/resume-note.md` | Shape derived from pstack `pause-safely`; written fresh |
 | Work trail template | `templates/work-trail.tsv` | Columns from pstack `show-me-your-work` (ts, phase, decision, why, evidence, result) |
 | Implementation plan template | `templates/implementation-plan.md` | Header/task shape generalized from superpowers `writing-plans`; written fresh for `writing-plans` / `implement` |
-| Rules | `rules/evidence-before-done.md`, `rules/low-resource-host.md` | Original; second rule reflects pstack's model-panel cost caveat and small-RAM host limits |
+| Rules | `rules/evidence-before-done.md`, `rules/low-resource-host.md`, `rules/rtk.md`, `rules/caveman.md` | Original (evidence, low-resource; second rule reflects pstack's model-panel cost caveat and small-RAM host limits); `rtk` and `caveman` generalized from the owner's local always-on rule files — RTK is an external CLI proxy (name-collision note kept), caveman is the owner's terse-output directives; no project-specific content in either |
 | MCP notes | `mcp/README.md` | Original; placeholders only |
 | Learnings | `learnings/README.md`, `learnings/2026-12-26-founding.md` | Original |
 | Installer | `scripts/install.sh` | Original |
@@ -82,3 +82,6 @@ Upstream projects:
   `grill-with-docs` folded into `grill-me` as a mode, MCP catalog
   (`mcp/catalog.yaml`), distribution guide + marketplace manifest.
   `visual-review` placed at the end of Review & Ship (after a PR opens).
+- **2026-12-26 (5)** — Added always-on token-saving **rules** (not skills):
+  `rules/rtk.md` (compressed command output) and `rules/caveman.md` (terse
+  output mode), generalized from the owner's local rule files.

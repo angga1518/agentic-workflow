@@ -61,7 +61,7 @@ sequenceDiagram
 | Path | Contents |
 |---|---|
 | `skills/` | 25 canonical skills (`<name>/SKILL.md`) |
-| `rules/` | Always-on rules: evidence before done, low-resource host |
+| `rules/` | Always-on rules: evidence before done, low-resource host, token saving (rtk, caveman) |
 | `playbooks/` | Worked study cases for `autonomous-run` |
 | `templates/` | Handoff doc, resume note, append-only work trail TSV |
 | `mcp/` | MCP setup notes (placeholders only) + curated server catalog (`catalog.yaml`) |
@@ -135,6 +135,10 @@ Behavior:
   claim without fresh evidence at the current head.
 - [`rules/low-resource-host.md`](rules/low-resource-host.md) — keep concurrency
   and context small on modest machines.
+- [`rules/rtk.md`](rules/rtk.md) — route noisy command output through a
+  token-compressing proxy (or manual filters); payload stays verbatim.
+- [`rules/caveman.md`](rules/caveman.md) — terse output mode: answer first,
+  kill ceremony, never drop negation; full clarity for safety and questions.
 
 ## Attribution and license
 
