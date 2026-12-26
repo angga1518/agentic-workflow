@@ -23,16 +23,52 @@ rtk discover          # find missed compression opportunities in history
 rtk proxy <cmd>       # run the raw command unfiltered (debugging)
 ```
 
-## Verify the right binary is installed
+## Install
+
+Upstream: https://github.com/rtk-ai/rtk (docs:
+https://www.rtk-ai.app/docs/getting-started/installation/). First check
+whether RTK is already installed — and is the right RTK. Two unrelated
+projects share the name: Rust Token Killer (this one) and Rust Type Kit
+(`reachingforthejack/rtk`, a type generator). `rtk gain` showing a savings
+dashboard proves you have the right one; if `rtk --version` works but
+`rtk gain` does not, uninstall the wrong binary first (`cargo uninstall rtk`)
+and reinstall.
 
 ```bash
-rtk --version         # expect: rtk X.Y.Z
-rtk gain              # expect: savings output, not "command not found"
-which rtk             # confirm the binary you think it is
+rtk --version && rtk gain && which rtk   # already-correct check; skip install if green
 ```
 
-Name collision: a different `rtk` (Rust Type Kit) exists. If `rtk gain`
-fails or behaves like a toolkit, that is the wrong binary — do not fight it.
+Install methods (pick one):
+
+```bash
+# Quick install, Linux/macOS/Git Bash (installs to ~/.local/bin; ensure it is on PATH)
+curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/master/install.sh | sh
+
+# Homebrew (macOS/Linux)
+brew install rtk-ai/tap/rtk
+
+# Windows: winget install rtk-ai.rtk
+# Cargo: cargo install --git https://github.com/rtk-ai/rtk --branch master rtk
+#        (bare `cargo install rtk` may fetch Rust Type Kit instead — avoid)
+```
+
+The binary ships in two editions that cannot coexist: the default build
+(BUSL-1.1 compression engine) and an Apache-2.0-only `rtk-oss` build
+(`RTK_EDITION=oss` with the curl installer, or `brew install rtk-ai/tap/rtk-oss`).
+Pick per your licence policy; see upstream docs.
+
+Then wire it into your agent (registers the auto-rewrite hook and writes
+`RTK.md` plus an `@RTK.md` reference in your instructions file):
+
+```bash
+rtk init -g                  # global: menu picks the agents it finds; --agent <name> skips it
+rtk init                     # this project only
+rtk gain                     # verify: savings dashboard, not "command not found"
+```
+
+Uninstall mirrors install scope: `rtk init -g --uninstall` (global) or
+`rtk init --uninstall` (project), then remove the binary with the uninstall
+command for how you installed it.
 
 ## Rules of use
 

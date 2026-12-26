@@ -137,8 +137,10 @@ Behavior:
   and context small on modest machines.
 - [`rules/rtk.md`](rules/rtk.md) — route noisy command output through a
   token-compressing proxy (or manual filters); payload stays verbatim.
+  Install steps inside.
 - [`rules/caveman.md`](rules/caveman.md) — terse output mode: answer first,
   kill ceremony, never drop negation; full clarity for safety and questions.
+  Install/activate steps inside.
 
 ## Attribution and license
 

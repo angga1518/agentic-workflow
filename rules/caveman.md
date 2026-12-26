@@ -4,6 +4,22 @@ Always-on rule when invoked (not a skill). Invoke with `/caveman`, "caveman
 mode", "be brief", or "less tokens"; it stays on until "stop caveman" or
 "normal mode". Purpose: maximum technical substance per token.
 
+## Install / activate
+
+Caveman is a text rule, not a binary — installing it means putting this
+file in front of the agent:
+
+1. Copy this file into your rules location, or reference it from your
+   harness instructions file (`AGENTS.md` / `CLAUDE.md` / `GEMINI.md`) —
+   with an include line such as `@rules/caveman.md` where your harness
+   supports includes, or by pasting the content where it does not.
+2. Start a new session (instruction files load at session start).
+3. Test: ask for a status summary "in caveman mode". Pass = answer first,
+   no ceremony, payload (commands, paths, numbers) verbatim, negation
+   intact.
+4. Some harnesses also ship caveman as an invocable skill (`/caveman`) —
+   same content, same stop phrases. Use one form, not both.
+
 ## Rules
 
 - **Answer first:** `[thing] [action] [reason]. [next step].`
