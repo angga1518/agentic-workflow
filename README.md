@@ -7,6 +7,51 @@ concept, deduplicated across the upstream packs and my own practice, in generic
 workflow language (lead / subworker, GitHub issues and PRs, fresh-context
 subagents, low-resource hosts).
 
+## Workflow at a glance
+
+`lead-delegation` wraps the whole flow; `autonomous-run` is the loop discipline
+inside the Execute phase. A run is only done when its exit predicate is proven
+true at the current head — see `rules/evidence-before-done.md`.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as Operator
+    participant L as Lead
+    participant T as Tracker/PRs via gh
+    participant W as Subworker, fresh context
+    participant V as Verifier
+
+    U->>L: Goal, constraints, authority
+    Note over L,T: 1 MAP - wayfinder, research
+    L->>T: Map issue plus decision tickets, frontier
+    loop 2 EXECUTE - one ticket per session
+        L->>W: Brief by pointers (ticket, seams, proof)
+        W->>W: implement + tdd loop, diagnosing-bugs if red
+        W-->>L: Evidence pointers (SHA, test output)
+        Note over L,V: 3 EVIDENCE - evidence-gate, verification-harness
+        L->>V: Verify the real artifact at exact head
+        V-->>L: Verdict (PASS or findings)
+        Note over L,T: 4 REVIEW and SHIP - change-review, pr-evidence, shipping
+        L->>T: PR with Before/After evidence
+        T-->>L: CI checks and review threads
+        L->>T: Fixes land, predicate resets at new head
+    end
+    Note over L,U: 5 HANDOFF - handoff-and-resume, show-me-your-work
+    L-->>U: Done only when exit predicate is true
+    opt Pause, crash, or session end
+        L->>T: wip commit plus resume note plus trail checkpoint
+    end
+```
+
+| Phase | Skills | Exit proof |
+|---|---|---|
+| 1. Map | `wayfinder`, `research` | Map issue exists; frontier ticket is the next session's job |
+| 2. Execute | `lead-delegation`, `implement`, `tdd`, `diagnosing-bugs`, `autonomous-run` | Red turns green at agreed seams; exact head recorded |
+| 3. Evidence | `evidence-gate`, `verification-harness`, `show-me-your-work` | Real artifact checked; trail rows appended per iteration |
+| 4. Review & ship | `change-review`, `pr-evidence`, `shipping` | No material findings open; checks green at head; merge gate passes |
+| 5. Handoff | `handoff-and-resume` | Next session resumes from note + trail without redoing work |
+
 ## What is here
 
 | Path | Contents |
