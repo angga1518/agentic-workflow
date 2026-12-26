@@ -25,19 +25,21 @@ sequenceDiagram
     U->>L: Goal, constraints, authority
     Note over L,T: 1 MAP - wayfinder, research
     L->>T: Map issue plus decision tickets, frontier
-    loop 2 EXECUTE - one ticket per session
+    Note over L,W: 2 PLAN - slice tickets, seams, exit predicate
+    L->>L: Brief drafted (pointers, boundaries, stop conditions)
+    loop 3 EXECUTE - one ticket per session
         L->>W: Brief by pointers (ticket, seams, proof)
         W->>W: implement + tdd loop, diagnosing-bugs if red
         W-->>L: Evidence pointers (SHA, test output)
-        Note over L,V: 3 EVIDENCE - evidence-gate, verification-harness
+        Note over L,V: 4 EVIDENCE - evidence-gate, verification-harness
         L->>V: Verify the real artifact at exact head
         V-->>L: Verdict (PASS or findings)
-        Note over L,T: 4 REVIEW and SHIP - change-review, pr-evidence, shipping
+        Note over L,T: 5 REVIEW and SHIP - change-review, pr-evidence, shipping
         L->>T: PR with Before/After evidence
         T-->>L: CI checks and review threads
         L->>T: Fixes land, predicate resets at new head
     end
-    Note over L,U: 5 HANDOFF - handoff-and-resume, show-me-your-work
+    Note over L,U: 6 HANDOFF - handoff-and-resume, show-me-your-work
     L-->>U: Done only when exit predicate is true
     opt Pause, crash, or session end
         L->>T: wip commit plus resume note plus trail checkpoint
@@ -47,10 +49,11 @@ sequenceDiagram
 | Phase | Skills | Exit proof |
 |---|---|---|
 | 1. Map | `wayfinder`, `research` | Map issue exists; frontier ticket is the next session's job |
-| 2. Execute | `lead-delegation`, `implement`, `tdd`, `diagnosing-bugs`, `autonomous-run` | Red turns green at agreed seams; exact head recorded |
-| 3. Evidence | `evidence-gate`, `verification-harness`, `show-me-your-work` | Real artifact checked; trail rows appended per iteration |
-| 4. Review & ship | `change-review`, `pr-evidence`, `shipping` | No material findings open; checks green at head; merge gate passes |
-| 5. Handoff | `handoff-and-resume` | Next session resumes from note + trail without redoing work |
+| 2. Plan | `lead-delegation` (briefs), `implement` (spec → task graph), `autonomous-run` (predicate draft) | Ticket sized to one session; seams, acceptance criteria, boundaries, and exit predicate written |
+| 3. Execute | `implement`, `tdd`, `diagnosing-bugs`, `autonomous-run` | Red turns green at agreed seams; exact head recorded |
+| 4. Evidence | `evidence-gate`, `verification-harness`, `show-me-your-work` | Real artifact checked; trail rows appended per iteration |
+| 5. Review & ship | `change-review`, `pr-evidence`, `shipping` | No material findings open; checks green at head; merge gate passes |
+| 6. Handoff | `handoff-and-resume` | Next session resumes from note + trail without redoing work |
 
 ## What is here
 
