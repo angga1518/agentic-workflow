@@ -25,7 +25,7 @@ sequenceDiagram
     U->>L: Goal, constraints, authority
     Note over L,T: 1 MAP - brainstorm intent, wayfinder, research
     L->>T: Map issue plus decision tickets, frontier
-    Note over L,W: 2 PLAN - writing-plans, slice tickets, seams, predicate
+    Note over L,W: 2 PLAN - grill-me stress-test, writing-plans, predicate
     L->>L: Brief drafted (pointers, boundaries, stop conditions)
     loop 3 EXECUTE - one ticket per session
         L->>W: Brief by pointers (ticket, seams, proof)
@@ -49,7 +49,7 @@ sequenceDiagram
 | Phase | Skills | Exit proof |
 |---|---|---|
 | 1. Map | `brainstorming`, `wayfinder`, `research` | Map issue exists; frontier ticket is the next session's job |
-| 2. Plan | `writing-plans`, `lead-delegation` (briefs), `implement` (spec → task graph), `autonomous-run` (predicate draft) | Ticket sized to one session; seams, acceptance criteria, boundaries, and exit predicate written |
+| 2. Plan | `grill-me`, `writing-plans`, `lead-delegation` (briefs), `implement` (spec → task graph), `autonomous-run` (predicate draft) | Ticket sized to one session; seams, acceptance criteria, boundaries, and exit predicate written |
 | 3. Execute | `implement`, `tdd`, `diagnosing-bugs`, `autonomous-run` | Red turns green at agreed seams; exact head recorded |
 | 4. Evidence | `evidence-gate`, `verification-harness`, `show-me-your-work` | Real artifact checked; trail rows appended per iteration |
 | 5. Review & ship | `change-review`, `receiving-code-review`, `pr-evidence`, `shipping`, `finishing-a-development-branch` | No material findings open; checks green at head; merge gate passes |
@@ -59,7 +59,7 @@ sequenceDiagram
 
 | Path | Contents |
 |---|---|
-| `skills/` | 19 canonical skills (`<name>/SKILL.md`) |
+| `skills/` | 20 canonical skills (`<name>/SKILL.md`) |
 | `rules/` | Always-on rules: evidence before done, low-resource host |
 | `playbooks/` | Worked study cases for `autonomous-run` |
 | `templates/` | Handoff doc, resume note, append-only work trail TSV |
@@ -88,6 +88,7 @@ sequenceDiagram
 | [`lead-delegation`](skills/lead-delegation/SKILL.md) | Act as Lead delegating bounded outcomes to subworkers |
 | [`research`](skills/research/SKILL.md) | Answer a question from primary sources in one cited file |
 | [`brainstorming`](skills/brainstorming/SKILL.md) | Intent unclear or work is new; get design approval before building |
+| [`grill-me`](skills/grill-me/SKILL.md) | Stress-test a plan or decision; relentless frontier-round interview |
 | [`receiving-code-review`](skills/receiving-code-review/SKILL.md) | Act on review feedback; verify before implementing suggestions |
 | [`writing-plans`](skills/writing-plans/SKILL.md) | Spec ready for a multi-step task; write a bite-sized plan first |
 | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Implementation complete; merge, PR, or keep — operator decides |

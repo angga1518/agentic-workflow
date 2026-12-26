@@ -36,6 +36,7 @@ Upstream projects:
 | `lead-delegation` | `skills/lead-delegation/SKILL.md` | Own skill (repo owner) — earlier private copies | Rewritten for this repo: generic language, public-safe, merged lead/subworker/authorization/monitoring gates | 2026-12-26 |
 | `research` | `skills/research/SKILL.md` | Matt `research` — https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md | Background agent, primary sources only, one cited Markdown note | 2026-12-26 |
 | `brainstorming` | `skills/brainstorming/SKILL.md` | superpowers `brainstorming` — https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md | Intent questions one at a time, approaches with trade-offs, approval gate before building; visual companion, telemetry, and scripts dropped; hands off to `writing-plans` / `wayfinder` | 2026-12-26 |
+| `grill-me` | `skills/grill-me/SKILL.md` | Matt `grill-me` — https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md · `grilling` — https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md | Entry point + method merged into one user-invoked skill; design-tree frontier rounds with recommended answers; facts looked up by the agent, decisions by the user; Plan phase, between `brainstorming` and `writing-plans` | 2026-12-26 |
 | `receiving-code-review` | `skills/receiving-code-review/SKILL.md` | superpowers `receiving-code-review` — https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md | Verify-before-implement loop, no performative agreement, reply in-thread via `gh api`; complements `change-review` (which produces feedback) | 2026-12-26 |
 | `writing-plans` | `skills/writing-plans/SKILL.md` | superpowers `writing-plans` — https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md | Header, file map, exact Interfaces, RED→GREEN steps; executor choice left open; template in `templates/implementation-plan.md` | 2026-12-26 |
 | `finishing-a-development-branch` | `skills/finishing-a-development-branch/SKILL.md` | superpowers `finishing-a-development-branch` — https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md | End-game menu (merge / PR / keep), never-committed-file guard, owned-worktree cleanup only; stacks defer to `shipping` | 2026-12-26 |
@@ -65,3 +66,6 @@ Upstream projects:
   `finishing-a-development-branch`, compact `writing-skills`; worktree
   isolation guards from superpowers `using-git-worktrees` folded into
   `implement` Setup (no twin skill).
+- **2026-12-26 (3)** — Added `grill-me` (Matt `grill-me` + `grilling` merged)
+  and placed it in the Plan phase of the README workflow, between
+  `brainstorming` (Map) and `writing-plans`.
