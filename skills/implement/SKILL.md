@@ -12,9 +12,18 @@ a plan that spans several tickets.
 
 1. Read repo instructions (`AGENTS.md` and linked docs). Repo rules win.
 2. Verify live state: current branch, base SHA, dirty files, open PRs.
-3. Agree the seams under test before writing code. Use `tdd` at those seams.
-4. Know the checks: typecheck, lint, single test file, full suite, and any repo
-   gate script. Run a single test often; run the full suite at the end.
+3. **Isolation.** Detect whether you are already in a linked worktree
+   (`--git-dir` differs from `--git-common-dir`; beware submodules) — do not
+   nest worktrees. Prefer the harness's native worktree tool when one exists;
+   fall back to `git worktree add`. For a project-local worktree directory,
+   verify it is git-ignored first (add and commit the ignore entry if not).
+   Verify the new worktree's base equals the recorded base SHA; stop on
+   divergence.
+4. Agree the seams under test before writing code. Use `tdd` at those seams.
+5. Know the checks: typecheck, lint, single test file, full suite, and any repo
+   gate script. Run a cheap baseline check before the first edit and report
+   pre-existing failures instead of proceeding past them silently. Run a
+   single test often; run the full suite at the end.
 
 ## Mode A — Ticket
 
@@ -70,6 +79,9 @@ Use for a written spec or a `wayfinder` frontier that spans multiple sessions.
   https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md
   and `implement-spec` —
   https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md
+- Also based on (isolation guards only): superpowers `using-git-worktrees` —
+  https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md
+  (MIT). Folded into Setup; no standalone twin skill.
 - Rewrite: both modes merged into one skill; generic worktree/branch language;
   stacked-PR convention noted as a repo option; cross-references to this repo's
   `tdd`, `change-review`, and `evidence-gate`.

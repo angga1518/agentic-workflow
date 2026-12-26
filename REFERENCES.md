@@ -24,7 +24,7 @@ Upstream projects:
 | `wayfinder` | `skills/wayfinder/SKILL.md` | Matt `wayfinder` — https://github.com/mattpocock/skills/blob/main/skills/engineering/wayfinder/SKILL.md · `to-tickets` — https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md | Map-of-decision-tickets plus tracer-bullet sizing; tracker-agnostic labels; one ticket per session | 2026-12-26 |
 | `autonomous-run` | `skills/autonomous-run/SKILL.md` | pstack `autonomous-run` — https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md | Predicate-first loop; wake via background/schedule rather than a product `/loop`; study cases split to `playbooks/` | 2026-12-26 |
 | `handoff-and-resume` | `skills/handoff-and-resume/SKILL.md` | Matt `handoff` — https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md · pstack `session-pickup` — https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/session-pickup.md · pstack `pause-safely` — https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md | Three modes (hand off, pause, pick up) merged into one skill; templates in `templates/` | 2026-12-26 |
-| `implement` | `skills/implement/SKILL.md` | Matt `implement` — https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md · `implement-spec` — https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md | Two modes: single ticket and whole spec (task graph, fresh subagents, one integration branch) | 2026-12-26 |
+| `implement` | `skills/implement/SKILL.md` | Matt `implement` — https://github.com/mattpocock/skills/blob/main/skills/engineering/implement/SKILL.md · `implement-spec` — https://github.com/mattpocock/skills/blob/main/skills/engineering/implement-spec/SKILL.md · superpowers `using-git-worktrees` — https://github.com/obra/superpowers/blob/main/skills/using-git-worktrees/SKILL.md | Two modes: single ticket and whole spec (task graph, fresh subagents, one integration branch); worktree isolation guards folded into Setup (no twin skill) | 2026-12-26 |
 | `evidence-gate` | `skills/evidence-gate/SKILL.md` | pstack `principle-prove-it-works` — https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md · superpowers `verification-before-completion` — https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md | Merged into one done-gate: real artifact, fresh run, verbatim output, evidence tiers | 2026-12-26 |
 | `verification-harness` | `skills/verification-harness/SKILL.md` | pstack `create-verification-skill` — https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md | Generates a project-local `verify-<app>` skill and proves it end-to-end before handover; harness-directory agnostic | 2026-12-26 |
 | `show-me-your-work` | `skills/show-me-your-work/SKILL.md` | pstack `show-me-your-work` — https://github.com/cursor/plugins/blob/main/pstack/skills/show-me-your-work/SKILL.md | Append-only TSV trail (`templates/work-trail.tsv`), transcript audit, cross-model Attention review | 2026-12-26 |
@@ -35,6 +35,11 @@ Upstream projects:
 | `shipping` | `skills/shipping/SKILL.md` | pstack `shipping` — https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/shipping.md · `babysit` — https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/babysit.md | Merged verify+land and babysit for `gh` stacked PRs; patch-id re-checks; never force-push | 2026-12-26 |
 | `lead-delegation` | `skills/lead-delegation/SKILL.md` | Own skill (repo owner) — earlier private copies | Rewritten for this repo: generic language, public-safe, merged lead/subworker/authorization/monitoring gates | 2026-12-26 |
 | `research` | `skills/research/SKILL.md` | Matt `research` — https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md | Background agent, primary sources only, one cited Markdown note | 2026-12-26 |
+| `brainstorming` | `skills/brainstorming/SKILL.md` | superpowers `brainstorming` — https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md | Intent questions one at a time, approaches with trade-offs, approval gate before building; visual companion, telemetry, and scripts dropped; hands off to `writing-plans` / `wayfinder` | 2026-12-26 |
+| `receiving-code-review` | `skills/receiving-code-review/SKILL.md` | superpowers `receiving-code-review` — https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md | Verify-before-implement loop, no performative agreement, reply in-thread via `gh api`; complements `change-review` (which produces feedback) | 2026-12-26 |
+| `writing-plans` | `skills/writing-plans/SKILL.md` | superpowers `writing-plans` — https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md | Header, file map, exact Interfaces, RED→GREEN steps; executor choice left open; template in `templates/implementation-plan.md` | 2026-12-26 |
+| `finishing-a-development-branch` | `skills/finishing-a-development-branch/SKILL.md` | superpowers `finishing-a-development-branch` — https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md | End-game menu (merge / PR / keep), never-committed-file guard, owned-worktree cleanup only; stacks defer to `shipping` | 2026-12-26 |
+| `writing-skills` | `skills/writing-skills/SKILL.md` | superpowers `writing-skills` — https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md | Compact only: description-as-trigger, form-to-failure matching, scaled baseline test; full multi-rep subagent harness omitted (low-resource host) | 2026-12-26 |
 
 ## Non-skill artifacts
 
@@ -44,6 +49,7 @@ Upstream projects:
 | Handoff template | `templates/handoff.md` | Shape derived from Matt `handoff` and pstack `pause-safely`; written fresh |
 | Resume note template | `templates/resume-note.md` | Shape derived from pstack `pause-safely`; written fresh |
 | Work trail template | `templates/work-trail.tsv` | Columns from pstack `show-me-your-work` (ts, phase, decision, why, evidence, result) |
+| Implementation plan template | `templates/implementation-plan.md` | Header/task shape generalized from superpowers `writing-plans`; written fresh for `writing-plans` / `implement` |
 | Rules | `rules/evidence-before-done.md`, `rules/low-resource-host.md` | Original; second rule reflects pstack's model-panel cost caveat and small-RAM host limits |
 | MCP notes | `mcp/README.md` | Original; placeholders only |
 | Learnings | `learnings/README.md`, `learnings/2026-12-26-founding.md` | Original |
@@ -54,3 +60,8 @@ Upstream projects:
 - **2026-12-26** — Initial public release. All 14 skills authored, provenance
   and URLs verified, hygiene-scanned, installer tested against a temporary
   target.
+- **2026-12-26 (2)** — Five skills rewritten from `obra/superpowers` v7.1.0
+  (MIT): `brainstorming`, `receiving-code-review`, `writing-plans`,
+  `finishing-a-development-branch`, compact `writing-skills`; worktree
+  isolation guards from superpowers `using-git-worktrees` folded into
+  `implement` Setup (no twin skill).
