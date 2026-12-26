@@ -44,7 +44,7 @@ Upstream projects:
 | Handoff template | `templates/handoff.md` | Shape derived from Matt `handoff` and pstack `pause-safely`; written fresh |
 | Resume note template | `templates/resume-note.md` | Shape derived from pstack `pause-safely`; written fresh |
 | Work trail template | `templates/work-trail.tsv` | Columns from pstack `show-me-your-work` (ts, phase, decision, why, evidence, result) |
-| Rules | `rules/evidence-before-done.md`, `rules/low-resource-host.md` | Original; second rule reflects pstack's model-panel cost caveat and the 8 GB host constraint |
+| Rules | `rules/evidence-before-done.md`, `rules/low-resource-host.md` | Original; second rule reflects pstack's model-panel cost caveat and small-RAM host limits |
 | MCP notes | `mcp/README.md` | Original; placeholders only |
 | Learnings | `learnings/README.md`, `learnings/2026-12-26-founding.md` | Original |
 | Installer | `scripts/install.sh` | Original |
