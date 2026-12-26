@@ -48,6 +48,16 @@ Q2 - <question title>: <question>
 -> Recommended: <your answer>
 ```
 
+## Mode: grill-with-docs
+
+Same interview, but record as you go: when a term resolves, write it into
+the project's glossary (`CONTEXT.md`) immediately; when a decision meets
+the ADR bar (hard to reverse, surprising without context, real trade-off),
+draft the ADR then and there — see `domain-modeling` for both formats.
+Capture inline, never batch at the end. If the repo has no glossary/ADR
+convention, ask before creating one, or keep the decisions in the session
+record.
+
 ## Done condition
 
 Frontier empty: every branch visited, every fact looked up, nothing left
@@ -74,6 +84,10 @@ or back to `wayfinder` as resolved decision tickets.
   https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md
   and `grilling` (the method) —
   https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md
+- Also based on: `grill-with-docs` (the same interview, also writing ADRs
+  and glossary as it goes) —
+  https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md
+  Folded in as the mode above, not a twin skill.
 - Rewrite: the two upstream files merged into one user-invoked skill (this
   repo has no model-invocation split); emoji markers dropped; explicit
   placement in the Plan phase, after `brainstorming` and before

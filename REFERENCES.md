@@ -36,7 +36,12 @@ Upstream projects:
 | `lead-delegation` | `skills/lead-delegation/SKILL.md` | Own skill (repo owner) — earlier private copies | Rewritten for this repo: generic language, public-safe, merged lead/subworker/authorization/monitoring gates | 2026-12-26 |
 | `research` | `skills/research/SKILL.md` | Matt `research` — https://github.com/mattpocock/skills/blob/main/skills/engineering/research/SKILL.md | Background agent, primary sources only, one cited Markdown note | 2026-12-26 |
 | `brainstorming` | `skills/brainstorming/SKILL.md` | superpowers `brainstorming` — https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md | Intent questions one at a time, approaches with trade-offs, approval gate before building; visual companion, telemetry, and scripts dropped; hands off to `writing-plans` / `wayfinder` | 2026-12-26 |
-| `grill-me` | `skills/grill-me/SKILL.md` | Matt `grill-me` — https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md · `grilling` — https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md | Entry point + method merged into one user-invoked skill; design-tree frontier rounds with recommended answers; facts looked up by the agent, decisions by the user; Plan phase, between `brainstorming` and `writing-plans` | 2026-12-26 |
+| `grill-me` | `skills/grill-me/SKILL.md` | Matt `grill-me` — https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md · `grilling` — https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md · `grill-with-docs` — https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md | Entry point + method merged into one user-invoked skill; design-tree frontier rounds with recommended answers; facts looked up by the agent, decisions by the user; Plan phase, between `brainstorming` and `writing-plans`; `grill-with-docs` folded in as a mode | 2026-12-26 |
+| `i-have-adhd` | `skills/i-have-adhd/SKILL.md` | Own practice (repo owner) — private team playbook copy, not linked | Rewritten generic for this public kit; output-shaping rules distilled (action-first, numbered steps, state restated, pre-send check) | 2026-12-26 |
+| `simple-english` | `skills/simple-english/SKILL.md` | Owner's private copy paraphrasing ASD-STE100 Issue 9 (official standard: https://asd-ste100.org) | 53-rule catalog distilled to the rules agents break; ASD dictionary not reproduced (copyrighted); substitution/consistency tables kept generic | 2026-12-26 |
+| `domain-modeling` | `skills/domain-modeling/SKILL.md` | Matt `domain-modeling` — https://github.com/mattpocock/skills/blob/main/skills/engineering/domain-modeling/SKILL.md | Glossary/ADR discipline kept; upstream format files not vendored, guidance inlined | 2026-12-26 |
+| `playwright-web-automation` | `skills/playwright-web-automation/SKILL.md` | Owner's team QA practice pattern (private playbook, not linked) | Rewritten generic and self-contained: project patterns win, locator priority, evidence-based debugging; test-management workflow and reference files dropped | 2026-12-26 |
+| `visual-review` | `skills/visual-review/SKILL.md` | Owner's team practice pattern (private playbook, not linked); preview workflow follows the external visual-recap MDX local-files pattern | Genericized lenses (UI / API / persistence / config / docs / linked PRs); redaction + temporary-artifact rules; placed at the end of Review & Ship, after the PR opens | 2026-12-26 |
 | `receiving-code-review` | `skills/receiving-code-review/SKILL.md` | superpowers `receiving-code-review` — https://github.com/obra/superpowers/blob/main/skills/receiving-code-review/SKILL.md | Verify-before-implement loop, no performative agreement, reply in-thread via `gh api`; complements `change-review` (which produces feedback) | 2026-12-26 |
 | `writing-plans` | `skills/writing-plans/SKILL.md` | superpowers `writing-plans` — https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md | Header, file map, exact Interfaces, RED→GREEN steps; executor choice left open; template in `templates/implementation-plan.md` | 2026-12-26 |
 | `finishing-a-development-branch` | `skills/finishing-a-development-branch/SKILL.md` | superpowers `finishing-a-development-branch` — https://github.com/obra/superpowers/blob/main/skills/finishing-a-development-branch/SKILL.md | End-game menu (merge / PR / keep), never-committed-file guard, owned-worktree cleanup only; stacks defer to `shipping` | 2026-12-26 |
@@ -55,6 +60,8 @@ Upstream projects:
 | MCP notes | `mcp/README.md` | Original; placeholders only |
 | Learnings | `learnings/README.md`, `learnings/2026-12-26-founding.md` | Original |
 | Installer | `scripts/install.sh` | Original |
+| MCP catalog | `mcp/catalog.yaml` (+ Catalog section in `mcp/README.md`) | Schema and access-policy pattern generalized from the owner's team playbook catalog; entries rewritten generic (upstream servers are public, MIT/Apache-2.0); no internal roles, hosts, or names |
+| Distribution guide + marketplace manifest | `guides/distribution.md`, `.claude-plugin/marketplace.json` | Install-path patterns adapted from the owner's team playbook packaging practice, genericized; per-harness commands to be verified against each harness version |
 
 ## Change log
 
@@ -69,3 +76,9 @@ Upstream projects:
 - **2026-12-26 (3)** — Added `grill-me` (Matt `grill-me` + `grilling` merged)
   and placed it in the Plan phase of the README workflow, between
   `brainstorming` (Map) and `writing-plans`.
+- **2026-12-26 (4)** — Adapted from the owner's team playbook (patterns
+  above, genericized): five skills (`i-have-adhd`, `simple-english`,
+  `domain-modeling`, `playwright-web-automation`, `visual-review`),
+  `grill-with-docs` folded into `grill-me` as a mode, MCP catalog
+  (`mcp/catalog.yaml`), distribution guide + marketplace manifest.
+  `visual-review` placed at the end of Review & Ship (after a PR opens).

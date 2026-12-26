@@ -59,6 +59,29 @@ documentation. The shape is illustrative, not a maintained manifest.
 4. Is every committed value a `${VAR}` placeholder?
 5. Have you verified `bash scripts/hygiene-scan.sh` stays clean?
 
+## Catalog
+
+`catalog.yaml` in this directory is a curated list of MCP servers worth
+enabling, with a per-server access policy. Copy the schema for your own
+servers; keep entries generic (upstream URL, license, capabilities,
+policy) and keep connection values out.
+
+Fields that matter most:
+
+- `recommended_access` / `access_policy` — the intended constraint (for
+  example restricted read-only mode, or a read-only API key).
+- `agent_write_policy` — what the agent may do with the tool. The house
+  pattern for data servers: `provide_sql_to_user_do_not_execute`. The agent
+  writes the SQL or request in chat; the user runs anything that changes
+  state. Server-side restrictions never replace database or cluster
+  permissions: connect with a dedicated least-privilege credential.
+- `capabilities` — what the server can do, in plain words, so a session can
+  pick the narrowest tool that covers the need.
+
+Before enabling a catalog server in a session, confirm its effective
+permissions with the system owner, and record the image tag or digest you
+run.
+
 ## Verification
 
 ```bash

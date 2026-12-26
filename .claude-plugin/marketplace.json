@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agentic-workflow",
+  "owner": {
+    "name": "Muhammad Erlangga"
+  },
+  "metadata": {
+    "description": "Personal agentic day-to-day kit: canonical skills with provenance, rules, templates, playbooks, and MCP notes."
+  },
+  "plugins": [
+    {
+      "name": "agentic-workflow",
+      "source": "./skills"
+    }
+  ]
+}

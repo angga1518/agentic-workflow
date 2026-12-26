@@ -1,0 +1,59 @@
+# Curated MCP server catalog (generic template).
+# Schema adapted in generic form from the owner's team playbook catalog.
+# Pattern: curated read-only servers, explicit access policy per server.
+# No real hosts, credentials, or account identifiers belong in this file;
+# connection values stay in local, git-ignored client configuration.
+schema_version: 1
+servers:
+  - id: postgres-mcp-pro
+    name: PostgreSQL MCP Pro
+    category: database
+    upstream: https://github.com/crystaldba/postgres-mcp
+    license: MIT
+    status: curated
+    recommended_access: restricted
+    access_policy: restricted_read_only_always
+    agent_write_policy: provide_sql_to_user_do_not_execute
+    transports:
+      - stdio
+      - sse
+    runtimes:
+      - Docker
+    capabilities:
+      - schema inspection
+      - read-only SQL execution in restricted mode
+      - query plans
+      - database health analysis
+      - index analysis
+    notes:
+      - Always run with restricted (read-only) access mode; never unrestricted.
+      - Connect with a dedicated SELECT-only database role, never a personal
+        write-capable account. Server restrictions do not replace database
+        permissions.
+      - Mutating SQL (INSERT/UPDATE/DELETE/DDL/GRANT, extension changes) is
+        never executed via MCP: provide the SQL to the user and let them run it.
+      - Optional extensions (pg_stat_statements, hypopg) need separate
+        database-owner review; installing them is a database change.
+  - id: elasticsearch-mcp
+    name: Elasticsearch MCP Server
+    category: observability
+    upstream: https://github.com/elastic/mcp-server-elasticsearch
+    license: Apache-2.0
+    status: curated
+    upstream_status: deprecated_security_updates_only
+    recommended_access: read_only_api_key
+    access_policy: read_only_always_enforced_by_api_key_permissions
+    agent_write_policy: provide_request_to_user_do_not_execute
+    transports:
+      - stdio
+    runtimes:
+      - Docker
+    capabilities:
+      - log search
+      - index discovery
+      - field mapping inspection
+    notes:
+      - Use an API key scoped read-only to the indices the task needs.
+      - Confirm effective permissions with the cluster owner before use;
+        index/metadata tools may need extra read permissions.
+      - Record the image tag or digest you run; pin it deliberately.

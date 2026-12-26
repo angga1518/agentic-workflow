@@ -10,7 +10,8 @@ subagents, low-resource hosts).
 ## Workflow at a glance
 
 `lead-delegation` wraps the whole flow; `autonomous-run` is the loop discipline
-inside the Execute phase. A run is only done when its exit predicate is proven
+inside the Execute phase. `i-have-adhd` and `simple-english` shape all
+human-facing output (responses, docs, reports) in every phase. A run is only done when its exit predicate is proven
 true at the current head — see `rules/evidence-before-done.md`.
 
 ```mermaid
@@ -34,7 +35,7 @@ sequenceDiagram
         Note over L,V: 4 EVIDENCE - evidence-gate, verification-harness
         L->>V: Verify the real artifact at exact head
         V-->>L: Verdict (PASS or findings)
-        Note over L,T: 5 REVIEW and SHIP - change-review, receiving review, pr-evidence, shipping, finishing
+        Note over L,T: 5 REVIEW and SHIP - change-review, receiving review, pr-evidence, shipping, finishing, visual recap post-PR
         L->>T: PR with Before/After evidence
         T-->>L: CI checks and review threads
         L->>T: Fixes land, predicate resets at new head
@@ -48,22 +49,24 @@ sequenceDiagram
 
 | Phase | Skills | Exit proof |
 |---|---|---|
-| 1. Map | `brainstorming`, `wayfinder`, `research` | Map issue exists; frontier ticket is the next session's job |
+| 1. Map | `brainstorming`, `wayfinder`, `research`, `domain-modeling` | Map issue exists; frontier ticket is the next session's job |
 | 2. Plan | `grill-me`, `writing-plans`, `lead-delegation` (briefs), `implement` (spec → task graph), `autonomous-run` (predicate draft) | Ticket sized to one session; seams, acceptance criteria, boundaries, and exit predicate written |
 | 3. Execute | `implement`, `tdd`, `diagnosing-bugs`, `autonomous-run` | Red turns green at agreed seams; exact head recorded |
-| 4. Evidence | `evidence-gate`, `verification-harness`, `show-me-your-work` | Real artifact checked; trail rows appended per iteration |
-| 5. Review & ship | `change-review`, `receiving-code-review`, `pr-evidence`, `shipping`, `finishing-a-development-branch` | No material findings open; checks green at head; merge gate passes |
+| 4. Evidence | `evidence-gate`, `verification-harness`, `show-me-your-work`, `playwright-web-automation` (when browser evidence is the artifact) | Real artifact checked; trail rows appended per iteration |
+| 5. Review & ship | `change-review`, `receiving-code-review`, `pr-evidence`, `shipping`, `finishing-a-development-branch`, `visual-review` (after the PR opens) | No material findings open; checks green at head; merge gate passes; visual recap linked on the PR when requested |
 | 6. Handoff | `handoff-and-resume` | Next session resumes from note + trail without redoing work |
 
 ## What is here
 
 | Path | Contents |
 |---|---|
-| `skills/` | 20 canonical skills (`<name>/SKILL.md`) |
+| `skills/` | 25 canonical skills (`<name>/SKILL.md`) |
 | `rules/` | Always-on rules: evidence before done, low-resource host |
 | `playbooks/` | Worked study cases for `autonomous-run` |
 | `templates/` | Handoff doc, resume note, append-only work trail TSV |
-| `mcp/` | MCP setup notes with redacted `${VAR}` placeholders only |
+| `mcp/` | MCP setup notes (placeholders only) + curated server catalog (`catalog.yaml`) |
+| `guides/` | Distribution guide: install paths per harness |
+| `.claude-plugin/` | Marketplace manifest for plugin-style installs |
 | `learnings/` | Dated notes from real runs |
 | `scripts/install.sh` | Symlink installer (dry-run by default) |
 | `REFERENCES.md` | Provenance table: canonical skill → upstream → rewrite scope |
@@ -89,6 +92,11 @@ sequenceDiagram
 | [`research`](skills/research/SKILL.md) | Answer a question from primary sources in one cited file |
 | [`brainstorming`](skills/brainstorming/SKILL.md) | Intent unclear or work is new; get design approval before building |
 | [`grill-me`](skills/grill-me/SKILL.md) | Stress-test a plan or decision; relentless frontier-round interview |
+| [`i-have-adhd`](skills/i-have-adhd/SKILL.md) | Shape responses for an ADHD reader: action first, numbered steps, visible wins |
+| [`simple-english`](skills/simple-english/SKILL.md) | Write technical text in ASD-STE100 so it survives one read |
+| [`domain-modeling`](skills/domain-modeling/SKILL.md) | Sharpen terms into a glossary; ADRs only for hard trade-offs |
+| [`playwright-web-automation`](skills/playwright-web-automation/SKILL.md) | Playwright tests: project patterns first, stable locators, evidence-based debugging |
+| [`visual-review`](skills/visual-review/SKILL.md) | Interactive visual recap of a PR/diff, after the PR opens (end of Review & Ship) |
 | [`receiving-code-review`](skills/receiving-code-review/SKILL.md) | Act on review feedback; verify before implementing suggestions |
 | [`writing-plans`](skills/writing-plans/SKILL.md) | Spec ready for a multi-step task; write a bite-sized plan first |
 | [`finishing-a-development-branch`](skills/finishing-a-development-branch/SKILL.md) | Implementation complete; merge, PR, or keep — operator decides |
