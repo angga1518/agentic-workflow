@@ -11,3 +11,7 @@ later run contradicts one, add a new note that references and supersedes it.
 
 - [`2026-12-26-founding.md`](2026-12-26-founding.md) — why this repo exists,
   what was merged, and the rules that came out of building v1.
+- [`2026-12-31-opencode-memory-layer.md`](2026-12-31-opencode-memory-layer.md)
+  — why a third-party memory plugin sits beside `AGENTS.md` and session
+  transcripts, how capture/recall/shards work, and where recall misleads.
+
