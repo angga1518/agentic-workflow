@@ -14,4 +14,7 @@ later run contradicts one, add a new note that references and supersedes it.
 - [`2026-12-31-opencode-memory-layer.md`](2026-12-31-opencode-memory-layer.md)
   — why a third-party memory plugin sits beside `AGENTS.md` and session
   transcripts, how capture/recall/shards work, and where recall misleads.
+- [`2026-12-31-orca-orchestration.md`](2026-12-31-orca-orchestration.md) —
+  why Orca is the multi-harness, multi-device, remote-host substrate under
+  the kit, and which decisions stay with the Lead.
 
